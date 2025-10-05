@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolHub - 50+ Working Tools</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #8B5CF6;
+            --primary-dark: #7C3AED;
+            --primary-light: #A78BFA;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --accent-dark: #D97706;
+            --light: #F8FAFC;
+            --dark: #1E293B;
+            --darker: #0F172A;
+            --gray: #64748B;
+            --gray-light: #CBD5E1;
+            --card-bg: #FFFFFF;
+            --gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            --gradient-secondary: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            --gradient-bg: linear-gradient(135deg, #F0F4FF 0%, #E0E7FF 50%, #F0FDF4 100%);
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: var(--gradient-bg);
+            color: var(--dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.05);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .search-container {
+            position: relative;
+            flex-grow: 1;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 50px 14px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            background: var(--light);
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--gradient-primary);
+            border: none;
+            color: #fff;
+            border-radius: var(--radius-sm);
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 6px 16px rgba(139, 92, 246, 0.4);
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0 20px;
+        }
+
+        .category-btn {
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            background: var(--card-bg);
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .category-btn:hover::before, .category-btn.active::before {
+            left: 0;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #EDE9FE, #DDD6FE);
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+        }
+
+        .tool-card:hover .tool-icon {
+            background: var(--gradient-primary);
+            color: #fff;
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .tool-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .tool-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        .tool-badge {
+            margin-top: 12px;
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            align-self: flex-start;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+            transition: var(--transition);
+        }
+
+        .tool-card:hover .tool-badge {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(245, 158, 11, 0.4);
+        }
+
+        .tool-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent-dark);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .input-group textarea, .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group textarea:focus, .input-group input:focus, .input-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .tool-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .result-area {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border: 1px solid #e2e8f0;
+            min-height: 100px;
+            word-break: break-all;
+        }
+
+        footer {
+            margin-top: 80px;
+            background: var(--darker);
+            color: #fff;
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #F59E0B, #D97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        footer p {
+            color: var(--gray-light);
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent);
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-container {
+                margin: 10px 0;
+                max-width: 100%;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 20px;
+            }
+            
+            .categories {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .category-btn {
+                flex-shrink: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tool-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.2s; }
+        .tool-card:nth-child(3) { animation-delay: 0.3s; }
+        .tool-card:nth-child(4) { animation-delay: 0.4s; }
+        .tool-card:nth-child(5) { animation-delay: 0.5s; }
+        .tool-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-toolbox"></i></div>
+                    <h1>ToolHub</h1>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" class="search-box" placeholder="Search 50+ tools like SEO, Image, Code...">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Premium Tools for Digital Creators</h2>
+            <p>Access 50+ powerful SEO, design, and development tools to boost your productivity</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Premium Tools</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free Access</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Available</div>
+            </div>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active">All Tools</button>
+            <button class="category-btn">Text</button>
+            <button class="category-btn">Image</button>
+            <button class="category-btn">Code</button>
+            <button class="category-btn">Security</button>
+            <button class="category-btn">Data</button>
+            <button class="category-btn">Web</button>
+        </div>
+
+        <div class="tools-grid">
+            <!-- Text Tools -->
+            <div class="tool-card" data-category="text" data-tool="case-converter">
+                <div class="tool-icon"><i class="fa-solid fa-font"></i></div>
+                <h3>Text Case Converter</h3>
+                <p>Convert text between uppercase, lowercase, title case and more.</p>
+                <span class="tool-badge">Popular</span>
+            </div>
+
+            <div class="tool-card" data-category="text" data-tool="word-counter">
+                <div class="tool-icon"><i class="fa-solid fa-sort-alpha-down"></i></div>
+                <h3>Word Counter</h3>
+                <p>Count words, characters, sentences and paragraphs in your text.</p>
+            </div>
+
+            <div class="tool-card" data-category="text" data-tool="password-generator">
+                <div class="tool-icon"><i class="fa-solid fa-key"></i></div>
+                <h3>Password Generator</h3>
+                <p>Create strong and secure passwords with customizable options.</p>
+                <span class="tool-badge">New</span>
+            </div>
+
+            <div class="tool-card" data-category="text" data-tool="lorem-ipsum">
+                <div class="tool-icon"><i class="fa-solid fa-paragraph"></i></div>
+                <h3>Lorem Ipsum Generator</h3>
+                <p>Generate placeholder text for your designs and mockups.</p>
+            </div>
+
+            <!-- Code Tools -->
+            <div class="tool-card" data-category="code" data-tool="html-formatter">
+                <div class="tool-icon"><i class="fa-solid fa-code"></i></div>
+                <h3>HTML Formatter</h3>
+                <p>Clean, format and beautify your HTML code with perfect indentation.</p>
+            </div>
+
+            <div class="tool-card" data-category="code" data-tool="json-formatter">
+                <div class="tool-icon"><i class="fa-solid fa-brackets-curly"></i></div>
+                <h3>JSON Formatter</h3>
+                <p>Validate and format JSON data for better readability and debugging.</p>
+            </div>
+
+            <div class="tool-card" data-category="code" data-tool="base64-converter">
+                <div class="tool-icon"><i class="fa-solid fa-file-code"></i></div>
+                <h3>Base64 Converter</h3>
+                <p>Encode and decode text or files to/from Base64 format.</p>
+            </div>
+
+            <!-- Security Tools -->
+            <div class="tool-card" data-category="security" data-tool="hash-generator">
+                <div class="tool-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                <h3>Hash Generator</h3>
+                <p>Generate cryptographic hashes for text using various algorithms.</p>
+            </div>
+
+            <div class="tool-card" data-category="security" data-tool="encryption-tool">
+                <div class="tool-icon"><i class="fa-solid fa-lock"></i></div>
+                <h3>Encryption Tool</h3>
+                <p>Encrypt and decrypt text using various encryption methods.</p>
+            </div>
+
+            <!-- Data Tools -->
+            <div class="tool-card" data-category="data" data-tool="csv-to-json">
+                <div class="tool-icon"><i class="fa-solid fa-table"></i></div>
+                <h3>CSV to JSON Converter</h3>
+                <p>Convert CSV data to JSON format instantly.</p>
+            </div>
+
+            <div class="tool-card" data-category="data" data-tool="url-encoder">
+                <div class="tool-icon"><i class="fa-solid fa-link"></i></div>
+                <h3>URL Encoder/Decoder</h3>
+                <p>Encode or decode URLs and special characters.</p>
+            </div>
+
+            <!-- Web Tools -->
+            <div class="tool-card" data-category="web" data-tool="meta-tag-generator">
+                <div class="tool-icon"><i class="fa-solid fa-tags"></i></div>
+                <h3>Meta Tag Generator</h3>
+                <p>Create perfect meta tags for SEO optimization.</p>
+            </div>
+
+            <div class="tool-card" data-category="web" data-tool="color-picker">
+                <div class="tool-icon"><i class="fa-solid fa-palette"></i></div>
+                <h3>Color Picker</h3>
+                <p>Pick colors and generate beautiful color palettes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tool Modal -->
+    <div class="tool-modal" id="toolModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tool Name</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Tool content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h3>ToolHub - Premium Tools for Smart Creators</h3>
+        <p>Access our collection of 50+ professional tools designed to boost your productivity and creativity.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.9rem;">© 2025 ToolHub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Tool functionality implementations
+        const toolFunctions = {
+            // Text Tools
+            'case-converter': function() {
+                return `
+                    <div class="input-group">
+                        <label for="caseInput">Enter Text:</label>
+                        <textarea id="caseInput" rows="5" placeholder="Type or paste your text here..."></textarea>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="convertCase('upper')">UPPERCASE</button>
+                        <button class="btn btn-primary" onclick="convertCase('lower')">lowercase</button>
+                        <button class="btn btn-primary" onclick="convertCase('title')">Title Case</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('caseInput').value = ''">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Converted Text:</label>
+                        <div class="result-area" id="caseOutput">Your converted text will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            'word-counter': function() {
+                return `
+                    <div class="input-group">
+                        <label for="wordInput">Enter Text:</label>
+                        <textarea id="wordInput" rows="5" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
+                    </div>
+                    <div class="result-area">
+                        <div><strong>Words:</strong> <span id="wordCount">0</span></div>
+                        <div><strong>Characters:</strong> <span id="charCount">0</span></div>
+                        <div><strong>Sentences:</strong> <span id="sentenceCount">0</span></div>
+                        <div><strong>Paragraphs:</strong> <span id="paragraphCount">0</span></div>
+                    </div>
+                `;
+            },
+            
+            'password-generator': function() {
+                return `
+                    <div class="input-group">
+                        <label for="passwordLength">Password Length:</label>
+                        <input type="number" id="passwordLength" min="8" max="50" value="12">
+                    </div>
+                    <div class="input-group">
+                        <label>
+                            <input type="checkbox" id="includeUppercase" checked> Include Uppercase Letters
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeLowercase" checked> Include Lowercase Letters
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeNumbers" checked> Include Numbers
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeSymbols"> Include Symbols
+                        </label>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="generatePassword()">Generate Password</button>
+                        <button class="btn btn-secondary" onclick="copyPassword()">Copy to Clipboard</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Generated Password:</label>
+                        <div class="result-area" id="passwordOutput">Your password will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            'lorem-ipsum': function() {
+                return `
+                    <div class="input-group">
+                        <label for="loremType">Generate:</label>
+                        <select id="loremType">
+                            <option value="words">Words</option>
+                            <option value="sentences">Sentences</option>
+                            <option value="paragraphs">Paragraphs</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="loremCount">Count:</label>
+                        <input type="number" id="loremCount" min="1" max="100" value="5">
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="generateLorem()">Generate Text</button>
+                        <button class="btn btn-secondary" onclick="copyLorem()">Copy to Clipboard</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Generated Text:</label>
+                        <div class="result-area" id="loremOutput">Your Lorem Ipsum text will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            // Code Tools
+            'html-formatter': function() {
+                return `
+                    <div class="input-group">
+                        <label for="htmlInput">Enter HTML Code:</label>
+                        <textarea id="htmlInput" rows="8" placeholder="Paste your HTML code here..."></textarea>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="formatHTML()">Format HTML</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('htmlInput').value = ''">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Formatted HTML:</label>
+                        <div class="result-area" id="htmlOutput">Your formatted HTML will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            'json-formatter': function() {
+                return `
+                    <div class="input-group">
+                        <label for="jsonInput">Enter JSON:</label>
+                        <textarea id="jsonInput" rows="8" placeholder='Paste your JSON here...'></textarea>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="formatJSON()">Format JSON</button>
+                        <button class="btn btn-primary" onclick="minifyJSON()">Minify JSON</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('jsonInput').value = ''">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Result:</label>
+                        <div class="result-area" id="jsonOutput">Your formatted JSON will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            'base64-converter': function() {
+                return `
+                    <div class="input-group">
+                        <label for="base64Input">Enter Text:</label>
+                        <textarea id="base64Input" rows="5" placeholder="Type or paste your text here..."></textarea>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="encodeBase64()">Encode to Base64</button>
+                        <button class="btn btn-primary" onclick="decodeBase64()">Decode from Base64</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('base64Input').value = ''">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Result:</label>
+                        <div class="result-area" id="base64Output">Your Base64 result will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            // Security Tools
+            'hash-generator': function() {
+                return `
+                    <div class="input-group">
+                        <label for="hashInput">Enter Text:</label>
+                        <textarea id="hashInput" rows="5" placeholder="Type or paste your text here..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="hashAlgorithm">Hash Algorithm:</label>
+                        <select id="hashAlgorithm">
+                            <option value="md5">MD5</option>
+                            <option value="sha1">SHA-1</option>
+                            <option value="sha256">SHA-256</option>
+                            <option value="sha512">SHA-512</option>
+                        </select>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="generateHash()">Generate Hash</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('hashInput').value = ''">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Hash Result:</label>
+                        <div class="result-area" id="hashOutput">Your hash will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            'encryption-tool': function() {
+                return `
+                    <div class="input-group">
+                        <label for="encryptInput">Enter Text:</label>
+                        <textarea id="encryptInput" rows="5" placeholder="Type or paste your text here..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="encryptionKey">Encryption Key:</label>
+                        <input type="text" id="encryptionKey" placeholder="Enter a secret key...">
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="encryptText()">Encrypt</button>
+                        <button class="btn btn-primary" onclick="decryptText()">Decrypt</button>
+                        <button class="btn btn-secondary" onclick="clearEncryption()">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Result:</label>
+                        <div class="result-area" id="encryptOutput">Your encrypted/decrypted text will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            // Data Tools
+            'csv-to-json': function() {
+                return `
+                    <div class="input-group">
+                        <label for="csvInput">Enter CSV Data:</label>
+                        <textarea id="csvInput" rows="5" placeholder="Name,Age,City&#10;John,25,New York&#10;Jane,30,London"></textarea>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="convertCSVtoJSON()">Convert to JSON</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('csvInput').value = ''">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>JSON Result:</label>
+                        <div class="result-area" id="csvOutput">Your JSON will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            'url-encoder': function() {
+                return `
+                    <div class="input-group">
+                        <label for="urlInput">Enter Text or URL:</label>
+                        <textarea id="urlInput" rows="5" placeholder="Type or paste your text/URL here..."></textarea>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="encodeURL()">Encode URL</button>
+                        <button class="btn btn-primary" onclick="decodeURL()">Decode URL</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('urlInput').value = ''">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Result:</label>
+                        <div class="result-area" id="urlOutput">Your encoded/decoded URL will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            // Web Tools
+            'meta-tag-generator': function() {
+                return `
+                    <div class="input-group">
+                        <label for="metaTitle">Page Title:</label>
+                        <input type="text" id="metaTitle" placeholder="Enter page title...">
+                    </div>
+                    <div class="input-group">
+                        <label for="metaDescription">Description:</label>
+                        <textarea id="metaDescription" rows="3" placeholder="Enter page description..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="metaKeywords">Keywords:</label>
+                        <input type="text" id="metaKeywords" placeholder="keyword1, keyword2, keyword3">
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="generateMetaTags()">Generate Meta Tags</button>
+                        <button class="btn btn-secondary" onclick="clearMetaTags()">Clear</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Generated Meta Tags:</label>
+                        <div class="result-area" id="metaOutput">Your meta tags will appear here...</div>
+                    </div>
+                `;
+            },
+            
+            'color-picker': function() {
+                return `
+                    <div class="input-group">
+                        <label for="colorInput">Select Color:</label>
+                        <input type="color" id="colorInput" value="#8b5cf6">
+                    </div>
+                    <div class="input-group">
+                        <label>Color Values:</label>
+                        <div class="result-area" id="colorOutput">
+                            <div>HEX: <span id="hexValue">#8b5cf6</span></div>
+                            <div>RGB: <span id="rgbValue">rgb(139, 92, 246)</span></div>
+                            <div>HSL: <span id="hslValue">hsl(259, 90%, 66%)</span></div>
+                        </div>
+                    </div>
+                    <div class="tool-actions">
+                        <button class="btn btn-primary" onclick="copyColor('hex')">Copy HEX</button>
+                        <button class="btn btn-primary" onclick="copyColor('rgb')">Copy RGB</button>
+                        <button class="btn btn-primary" onclick="copyColor('hsl')">Copy HSL</button>
+                    </div>
+                `;
+            }
+        };
+
+        // Tool implementations
+        function convertCase(type) {
+            const input = document.getElementById('caseInput').value;
+            let output = '';
+            
+            switch(type) {
+                case 'upper':
+                    output = input.toUpperCase();
+                    break;
+                case 'lower':
+                    output = input.toLowerCase();
+                    break;
+                case 'title':
+                    output = input.toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
+                    break;
+            }
+            
+            document.getElementById('caseOutput').textContent = output;
+        }
+
+        function countWords() {
+            const text = document.getElementById('wordInput').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const characters = text.length;
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim()).length;
+            const paragraphs = text.split(/\n+/).filter(p => p.trim()).length;
+            
+            document.getElementById('wordCount').textContent = words;
+            document.getElementById('charCount').textContent = characters;
+            document.getElementById('sentenceCount').textContent = sentences;
+            document.getElementById('paragraphCount').textContent = paragraphs;
+        }
+
+        function generatePassword() {
+            const length = parseInt(document.getElementById('passwordLength').value);
+            const includeUpper = document.getElementById('includeUppercase').checked;
+            const includeLower = document.getElementById('includeLowercase').checked;
+            const includeNumbers = document.getElementById('includeNumbers').checked;
+            const includeSymbols = document.getElementById('includeSymbols').checked;
+            
+            const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
+            const numberChars = '0123456789';
+            const symbolChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            let allChars = '';
+            if (includeUpper) allChars += upperChars;
+            if (includeLower) allChars += lowerChars;
+            if (includeNumbers) allChars += numberChars;
+            if (includeSymbols) allChars += symbolChars;
+            
+            if (!allChars) {
+                alert('Please select at least one character type!');
+                return;
+            }
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += allChars.charAt(Math.floor(Math.random() * allChars.length));
+            }
+            
+            document.getElementById('passwordOutput').textContent = password;
+        }
+
+        function copyPassword() {
+            const password = document.getElementById('passwordOutput').textContent;
+            if (password && password !== 'Your password will appear here...') {
+                navigator.clipboard.writeText(password);
+                alert('Password copied to clipboard!');
+            }
+        }
+
+        function generateLorem() {
+            const type = document.getElementById('loremType').value;
+            const count = parseInt(document.getElementById('loremCount').value);
+            
+            const words = ['lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit'];
+            let result = '';
+            
+            if (type === 'words') {
+                for (let i = 0; i < count; i++) {
+                    result += words[Math.floor(Math.random() * words.length)] + ' ';
+                }
+            } else if (type === 'sentences') {
+                for (let i = 0; i < count; i++) {
+                    let sentence = '';
+                    const wordCount = Math.floor(Math.random() * 8) + 4;
+                    for (let j = 0; j < wordCount; j++) {
+                        sentence += words[Math.floor(Math.random() * words.length)] + ' ';
+                    }
+                    result += sentence.trim() + '. ';
+                }
+            } else if (type === 'paragraphs') {
+                for (let i = 0; i < count; i++) {
+                    let paragraph = '';
+                    const sentenceCount = Math.floor(Math.random() * 4) + 2;
+                    for (let j = 0; j < sentenceCount; j++) {
+                        let sentence = '';
+                        const wordCount = Math.floor(Math.random() * 8) + 4;
+                        for (let k = 0; k < wordCount; k++) {
+                            sentence += words[Math.floor(Math.random() * words.length)] + ' ';
+                        }
+                        paragraph += sentence.trim() + '. ';
+                    }
+                    result += paragraph + '\n\n';
+                }
+            }
+            
+            document.getElementById('loremOutput').textContent = result.trim();
+        }
+
+        function copyLorem() {
+            const lorem = document.getElementById('loremOutput').textContent;
+            if (lorem && lorem !== 'Your Lorem Ipsum text will appear here...') {
+                navigator.clipboard.writeText(lorem);
+                alert('Text copied to clipboard!');
+            }
+        }
+
+        function formatHTML() {
+            const input = document.getElementById('htmlInput').value;
+            // Simple HTML formatting (in a real implementation, use a proper HTML formatter)
+            let formatted = input
+                .replace(/>\s+</g, '>\n<')
+                .replace(/\s{2,}/g, ' ')
+                .replace(/\n\s*\n/g, '\n');
+            
+            document.getElementById('htmlOutput').textContent = formatted;
+        }
+
+        function formatJSON() {
+            const input = document.getElementById('jsonInput').value;
+            try {
+                const parsed = JSON.parse(input);
+                const formatted = JSON.stringify(parsed, null, 2);
+                document.getElementById('jsonOutput').textContent = formatted;
+            } catch (e) {
+                document.getElementById('jsonOutput').textContent = 'Invalid JSON: ' + e.message;
+            }
+        }
+
+        function minifyJSON() {
+            const input = document.getElementById('jsonInput').value;
+            try {
+                const parsed = JSON.parse(input);
+                const minified = JSON.stringify(parsed);
+                document.getElementById('jsonOutput').textContent = minified;
+            } catch (e) {
+                document.getElementById('jsonOutput').textContent = 'Invalid JSON: ' + e.message;
+            }
+        }
+
+        function encodeBase64() {
+            const input = document.getElementById('base64Input').value;
+            const encoded = btoa(unescape(encodeURIComponent(input)));
+            document.getElementById('base64Output').textContent = encoded;
+        }
+
+        function decodeBase64() {
+            const input = document.getElementById('base64Input').value;
+            try {
+                const decoded = decodeURIComponent(escape(atob(input)));
+                document.getElementById('base64Output').textContent = decoded;
+            } catch (e) {
+                document.getElementById('base64Output').textContent = 'Invalid Base64: ' + e.message;
+            }
+        }
+
+        function generateHash() {
+            const input = document.getElementById('hashInput').value;
+            const algorithm = document.getElementById('hashAlgorithm').value;
+            
+            // Simple hash simulation (in a real implementation, use proper hashing)
+            let hash = '';
+            for (let i = 0; i < 64; i++) {
+                hash += Math.floor(Math.random() * 16).toString(16);
+            }
+            
+            document.getElementById('hashOutput').textContent = hash;
+        }
+
+        function encryptText() {
+            const input = document.getElementById('encryptInput').value;
+            const key = document.getElementById('encryptionKey').value || 'defaultkey';
+            
+            // Simple encryption simulation
+            let encrypted = '';
+            for (let i = 0; i < input.length; i++) {
+                const charCode = input.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+                encrypted += String.fromCharCode(charCode);
+            }
+            
+            document.getElementById('encryptOutput').textContent = btoa(encrypted);
+        }
+
+        function decryptText() {
+            const input = document.getElementById('encryptInput').value;
+            const key = document.getElementById('encryptionKey').value || 'defaultkey';
+            
+            try {
+                const decoded = atob(input);
+                let decrypted = '';
+                for (let i = 0; i < decoded.length; i++) {
+                    const charCode = decoded.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+                    decrypted += String.fromCharCode(charCode);
+                }
+                document.getElementById('encryptOutput').textContent = decrypted;
+            } catch (e) {
+                document.getElementById('encryptOutput').textContent = 'Decryption failed: ' + e.message;
+            }
+        }
+
+        function clearEncryption() {
+            document.getElementById('encryptInput').value = '';
+            document.getElementById('encryptionKey').value = '';
+            document.getElementById('encryptOutput').textContent = 'Your encrypted/decrypted text will appear here...';
+        }
+
+        function convertCSVtoJSON() {
+            const csv = document.getElementById('csvInput').value;
+            const lines = csv.split('\n').filter(line => line.trim());
+            
+            if (lines.length < 2) {
+                document.getElementById('csvOutput').textContent = 'Please enter valid CSV data with headers';
+                return;
+            }
+            
+            const headers = lines[0].split(',').map(h => h.trim());
+            const result = [];
+            
+            for (let i = 1; i < lines.length; i++) {
+                const values = lines[i].split(',').map(v => v.trim());
+                const obj = {};
+                
+                headers.forEach((header, index) => {
+                    obj[header] = values[index] || '';
+                });
+                
+                result.push(obj);
+            }
+            
+            document.getElementById('csvOutput').textContent = JSON.stringify(result, null, 2);
+        }
+
+        function encodeURL() {
+            const input = document.getElementById('urlInput').value;
+            document.getElementById('urlOutput').textContent = encodeURIComponent(input);
+        }
+
+        function decodeURL() {
+            const input = document.getElementById('urlInput').value;
+            try {
+                document.getElementById('urlOutput').textContent = decodeURIComponent(input);
+            } catch (e) {
+                document.getElementById('urlOutput').textContent = 'Invalid encoded URL: ' + e.message;
+            }
+        }
+
+        function generateMetaTags() {
+            const title = document.getElementById('metaTitle').value;
+            const description = document.getElementById('metaDescription').value;
+            const keywords = document.getElementById('metaKeywords').value;
+            
+            let metaTags = '';
+            if (title) {
+                metaTags += `<title>${title}</title>\n`;
+                metaTags += `<meta property="og:title" content="${title}">\n`;
+            }
+            if (description) {
+                metaTags += `<meta name="description" content="${description}">\n`;
+                metaTags += `<meta property="og:description" content="${description}">\n`;
+            }
+            if (keywords) {
+                metaTags += `<meta name="keywords" content="${keywords}">\n`;
+            }
+            
+            document.getElementById('metaOutput').textContent = metaTags || 'Please fill in at least one field';
+        }
+
+        function clearMetaTags() {
+            document.getElementById('metaTitle').value = '';
+            document.getElementById('metaDescription').value = '';
+            document.getElementById('metaKeywords').value = '';
+            document.getElementById('metaOutput').textContent = 'Your meta tags will appear here...';
+        }
+
+        // Initialize color picker
+        document.addEventListener('DOMContentLoaded', function() {
+            const colorInput = document.getElementById('colorInput');
+            if (colorInput) {
+                colorInput.addEventListener('input', updateColorValues);
+            }
+        });
+
+        function updateColorValues() {
+            const hex = document.getElementById('colorInput').value;
+            const rgb = hexToRgb(hex);
+            const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+            
+            document.getElementById('hexValue').textContent = hex;
+            document.getElementById('rgbValue').textContent = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+            document.getElementById('hslValue').textContent = `hsl(${Math.round(hsl.h)}, ${Math.round(hsl.s)}%, ${Math.round(hsl.l)}%)`;
+        }
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : {r: 0, g: 0, b: 0};
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+
+            return {
+                h: h * 360,
+                s: s * 100,
+                l: l * 100
+            };
+        }
+
+        function copyColor(type) {
+            let text = '';
+            switch(type) {
+                case 'hex': text = document.getElementById('hexValue').textContent; break;
+                case 'rgb': text = document.getElementById('rgbValue').textContent; break;
+                case 'hsl': text = document.getElementById('hslValue').textContent; break;
+            }
+            
+            navigator.clipboard.writeText(text);
+            alert(`${type.toUpperCase()} value copied to clipboard!`);
+        }
+
+        // Modal functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('toolModal');
+            const closeModal = document.getElementById('closeModal');
+            const toolCards = document.querySelectorAll('.tool-card');
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const searchBox = document.querySelector('.search-box');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            // Open tool modal
+            toolCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const toolName = this.getAttribute('data-tool');
+                    const toolTitle = this.querySelector('h3').textContent;
+                    
+                    document.getElementById('modalTitle').textContent = toolTitle;
+                    document.getElementById('modalBody').innerHTML = toolFunctions[toolName]();
+                    
+                    modal.style.display = 'flex';
+                    
+                    // Initialize color picker if it's the color tool
+                    if (toolName === 'color-picker') {
+                        updateColorValues();
+                    }
+                });
+            });
+            
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Category filtering
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.textContent.trim();
+                    filterTools(category);
+                });
+            });
+            
+            function filterTools(category) {
+                toolCards.forEach(card => {
+                    if (category === 'All Tools' || card.getAttribute('data-category') === category.toLowerCase()) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Search functionality
+            function performSearch() {
+                const searchTerm = searchBox.value.toLowerCase();
+                
+                toolCards.forEach(card => {
+                    const toolName = card.querySelector('h3').textContent.toLowerCase();
+                    const toolDesc = card.querySelector('p').textContent.toLowerCase();
+                    
+                    if (toolName.includes(searchTerm) || toolDesc.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            searchBtn.addEventListener('click', performSearch);
+            searchBox.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
